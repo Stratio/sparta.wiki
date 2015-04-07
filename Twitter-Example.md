@@ -1,9 +1,9 @@
-# Twitter example
+# Overview
 Explanation of a policy configuration for a Twitter's input and MongoDB's output: [TwitterPolicy](https://github.com/Stratio/sparkta/blob/develop/driver/src/main/resources/policies/TwitterPolicy2.json)
 
 ***
 
-## Configuration
+# Configuration
 
 * The policy must define a name and a timeout used to recalculate streams ever x time.
 
@@ -99,7 +99,7 @@ In our case:
         }
       ]
 ```
-* Operators defines operations over data.
+* Operators defines operations over collected data.
 
 ```javascript
     "operators": [
@@ -110,3 +110,7 @@ In our case:
         }
     ]
 ```
+
+# Results
+
+TODO
