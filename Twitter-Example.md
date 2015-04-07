@@ -1,3 +1,10 @@
+# Twitter example
+Explanation of a policy configuration for a Twitter's input and MongoDB's output: [TwitterPolicy](https://github.com/Stratio/sparkta/blob/develop/driver/src/main/resources/policies/TwitterPolicy2.json)
+
+***
+
+## Configuration
+
 * The policy must define a name and a timeout used to recalculate streams ever x time.
 
 ```javascript
@@ -5,7 +12,7 @@
 "duration": 10000
 ```
 
-* Input configuration contains all needed configurations to connect Twitter's input. At the moment only it is possible to define one input.
+* Inputs contain all needed configurations to connect Twitter's stream. At the moment only it is possible to define one input per sparkta instance.
 
 ```javascript
 "inputs": [
@@ -39,14 +46,14 @@
     ]
 ```
 
-* Rollups are tables where totals for (combinations of) conditions are saved. A "summary table", that holds pre-aggregated values for all coditions you may need to fetch totals for.
+* Rollups are tables where totals for (combinations of) conditions are saved. A "summary table", that holds pre-aggregated values for all conditions you may need to fetch totals for.
 In our case:
    * TwitterBucketer:
       * hashtags: number of words that starts with "#".
       * urls: number of urls contained in the tweet.
       * retweets: number of total retweets that other users have done.
    * GeoHashBucketer:
-      * precision3: The map is splitted in tiles with a specific dimension. If two geolocations are in the same tile then the results of apply a hash function to both are the same.
+      * precision3: The map is splitted in tiles with a specific size. If two geolocations are in the same tile then the results of apply a hash function to both must be the same.
 
 ```javascript
     "rollups": [
@@ -72,7 +79,7 @@ In our case:
         }
     ]
 ```
-* Output defines where data is saved. In our example we use MongoDB as storage. 
+* Outputs define where data will be saved. In our example we use MongoDB as storage. 
  An important fields in this configuration is  "multiplexer": if this field is true, all combinations of bucket types are calculated.
 ```javascript
  "outputs": [
@@ -91,4 +98,15 @@ In our case:
           }
         }
       ]
+```
+* Operators defines operations over data.
+
+```javascript
+    "operators": [
+        {
+            "name": "count-operator",
+            "elementType": "com.stratio.sparkta.plugin.operator.count.CountOperator",
+            "configuration": {}
+        }
+    ]
 ```
