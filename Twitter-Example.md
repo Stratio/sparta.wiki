@@ -5,7 +5,7 @@
 "duration": 10000
 ```
 
-* Input general configuration: it contains all needed configurations to connect Twitter's input. At the moment only is possible to define one input.
+* Input general configuration: it contains all needed configurations to connect Twitter's input. At the moment only it is possible to define one input.
 
 ```javascript
 "inputs": [
@@ -64,18 +64,10 @@ In our case:
                     "dimensionName": "status",
                     "bucketType": "retweets"
                 },
-              {
-                "dimensionName": "status",
-                "bucketType": "fulltext"
-              },
-              {
-                "dimensionName": "geolocation",
-                "bucketType": "precision3"
-              },
-              {
-                "dimensionName": "wordsN",
-                "bucketType": "identity"
-              }
+                {
+                    "dimensionName": "geolocation",
+                    "bucketType": "precision3"
+                }
             ]
         }
     ]
